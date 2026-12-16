@@ -27,8 +27,8 @@ export interface WaveTheme {
 
 /** Terra palette for the light and dark themes. */
 export const TERRA_WAVES: Record<'light' | 'dark', WaveTheme> = {
-  light: { base: '#efe7fd', high: '#7c3aed', exposure: 1.5, vignetteDarken: 0.12 },
-  dark: { base: '#2a2342', high: '#a98bff', exposure: 1.05, vignetteDarken: 0.5 },
+  light: { base: '#fbe9e9', high: '#e04747', exposure: 1.5, vignetteDarken: 0.12 },
+  dark: { base: '#402525', high: '#f69494', exposure: 1.05, vignetteDarken: 0.5 },
 };
 
 const VIGNETTE_RGB_SHIFT_SHADER = {

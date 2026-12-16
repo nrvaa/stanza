@@ -1,0 +1,17 @@
+---
+/**
+ * The brand in page headers: the Stanza logo. The owner, Terra Interactive,
+ * is credited quietly (the logo's tooltip and the landing page's footer),
+ * not next to the logo.
+ */
+import Logo from './Logo.astro';
+
+interface Props {
+  id: string;
+  /** Bigger version (landing page and project list). */
+  large?: boolean;
+}
+const { id, large = false } = Astro.props;
+---
+
+<Logo id={id} class:list={['brand-logo', large && 'brand-logo-lg']} size={large ? 30 : 24} title="Stanza by Terra Interactive" />

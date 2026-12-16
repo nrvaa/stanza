@@ -4,7 +4,7 @@
  *  - animated theme change: View Transitions API, "circle" reveal growing from
  *    the switch (ported from Skiper UI's Theme_buttons_002 / rudrodip's
  *    theme-toggle-effect)
- *  - full-screen loader (TamaniPhiri spinner with the Terra Script mark)
+ *  - full-screen loader (TamaniPhiri spinner with the Stanza mark)
  */
 
 const STYLE_ID = 'theme-transition-styles';

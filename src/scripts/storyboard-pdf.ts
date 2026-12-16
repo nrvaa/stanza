@@ -149,7 +149,7 @@ export async function buildStoryboardPdf(scenes: PdfScene[], opts: StoryboardPdf
   const pagesObj = add('');
   const fontR = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   const fontB = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-  const info = add(`<< /Title ${pdfString(`${opts.title} - ${opts.kind}`)} /Creator (Terra Script) /Producer (Terra Script) >>`);
+  const info = add(`<< /Title ${pdfString(`${opts.title} - ${opts.kind}`)} /Creator (Stanza) /Producer (Stanza by Terra Interactive) >>`);
 
   const images = new Map<PdfPanel, number>();
   for (const s of scenes) {

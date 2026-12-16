@@ -1,6 +1,6 @@
-# Terra Script
+# Stanza
 
-Terra Script is a free, open-source screenwriting app. It formats your screenplay to industry standard as you type, lays your scenes out as index cards and keeps the take log on set.
+**Stanza by Terra Interactive** is a free, open-source app for screenwriting and songwriting. It formats your screenplay to industry standard as you type, lays your scenes out as index cards and keeps the take log on set.
 
 It runs in the browser or as a Windows desktop app. There is no account and no server: your scripts are saved on your own computer.
 
@@ -53,7 +53,7 @@ The desktop app is built with [Tauri 2](https://tauri.app). In addition to Node.
 - Microsoft C++ Build Tools ("Desktop development with C++")
 - WebView2, which is already included in Windows 10 and 11
 
-`npm run desktop:build` writes the installer to `src-tauri/target/release/bundle/nsis/` and copies it to `public/downloads/TerraScript-Setup.exe`, where the website's download button serves it from. The first build takes several minutes. Later builds are faster.
+`npm run desktop:build` writes the installer to `src-tauri/target/release/bundle/nsis/` and copies it to `public/downloads/Stanza-Setup.exe`, where the website's download button serves it from. The first build takes several minutes. Later builds are faster.
 
 ## Project structure
 

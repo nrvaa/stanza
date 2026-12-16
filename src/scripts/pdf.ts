@@ -658,7 +658,7 @@ function writePdf(pages: OutPage[], size: { w: number; h: number }, title: strin
   const f3 = font('Courier-Oblique');
   const f4 = font('Courier-BoldOblique');
   const f5 = font('Helvetica-Bold');
-  const info = add(`<< /Title ${pdfString(title || 'Screenplay')} /Creator (Terra Script) /Producer (Terra Script) >>`);
+  const info = add(`<< /Title ${pdfString(title || 'Screenplay')} /Creator (Stanza) /Producer (Stanza by Terra Interactive) >>`);
   const kids: number[] = [];
   for (const p of pages) {
     const stream = pageStream(p, size.h, size.w);

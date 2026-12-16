@@ -49,7 +49,7 @@ const en = {
   'm.about': 'About screenplay format',
 
   // Chrome
-  'ui.appTitle': 'Terra Script — Screenwriting',
+  'ui.appTitle': 'Stanza — Screenwriting',
   'ui.docTitle': 'Script title',
   'ui.mainMenu': 'Main menu',
   'ui.elementTypes': 'Element types',
@@ -150,7 +150,7 @@ const en = {
   // About dialog
   'about.title': 'About screenplay format',
   'about.p1':
-    'Terra Script formats your script to the industry standard: 12pt Courier, a 1.5″ left margin and a dedicated indent for each element — roughly one page per minute of screen time.',
+    'Stanza formats your script to the industry standard: 12pt Courier, a 1.5″ left margin and a dedicated indent for each element — roughly one page per minute of screen time.',
   'about.li1': '<b>Scene</b> — <code>INT. MAYA’S APARTMENT - NIGHT</code>. Where and when.',
   'about.li2': '<b>Action</b> — what we see and hear, written in the present tense.',
   'about.li3': '<b>Character → Parenthetical → Dialogue</b> — who speaks, how, and what they say.',
@@ -195,7 +195,7 @@ const en = {
   // Projects page
   'm.projects': 'All projects…',
   'ui.allProjects': 'All projects',
-  'proj.pageTitle': 'Projects — Terra Script',
+  'proj.pageTitle': 'Projects — Stanza',
   'proj.title': 'Your projects',
   'proj.subtitle': 'Scripts are saved in this browser on this computer. Download a .terra copy now and then as a backup.',
   'proj.new': 'New project',
@@ -784,7 +784,7 @@ const en = {
   'bk.off': 'Don’t remind me for this project',
   'bk.saved': 'Backup downloaded. Keep the .terra file somewhere safe.',
   'first.title': 'Your scripts stay on this computer',
-  'first.body': 'Terra Script saves your work in this browser, not online. If you clear your browsing data, use a private window or switch browsers or devices, you won’t see it there.',
+  'first.body': 'Stanza saves your work in this browser, not online. If you clear your browsing data, use a private window or switch browsers or devices, you won’t see it there.',
   'first.tip': 'Download a .terra backup now and then (File → Download) — we’ll remind you if it’s been a while.',
   'first.ok': 'Got it',
   'promo.title': 'Want your scripts saved permanently?',
@@ -798,7 +798,7 @@ const en = {
   'proj.bkStale': 'Changed since backup',
   'proj.bkOk': 'Backed up {time}',
   // Landing page
-  'land.pageTitle': 'Terra Script — Write, plan and shoot your screenplay',
+  'land.pageTitle': 'Stanza — Write, plan and shoot your screenplay',
   'intro.sub': 'From first draft to final take',
   'intro.skip': 'Skip',
   'land.openApp': 'Open app',
@@ -809,7 +809,7 @@ const en = {
   'land.h1c': 'Shoot it.',
   'land.slug': 'INT. YOUR BROWSER — DAY',
   'land.slug2': 'EXT. THE TOOLKIT — CONTINUOUS',
-  'land.lead': 'Terra Script formats your screenplay to industry standard as you type, lays your scenes out as index cards and keeps the take log on set — all saved on your own computer.',
+  'land.lead': 'Stanza formats your screenplay to industry standard as you type, lays your scenes out as index cards and keeps the take log on set — all saved on your own computer.',
   'land.start': 'Start writing',
   'land.continue1': 'Open my project',
   'land.continue': 'Open my {n} projects',
@@ -837,7 +837,7 @@ const en = {
   'land.f8d': 'A stripboard built from your scenes, a cast-by-day table and call sheets that fill themselves in — plus wardrobe, budget and moodboards.',
   'land.f9t': 'Import PDF & JSON',
   'land.f9d': 'Bring in a screenplay PDF or JSON from another tool: every line is read back as the right element, ready to edit.',
-  'land.sliderLabel': 'What Terra Script can do',
+  'land.sliderLabel': 'What Stanza can do',
   'land.s.contd': 'Automatic (MORE) & (CONT’D)',
   'land.s.stripboard': 'Stripboard',
   'land.s.callsheet': 'Call sheets',
@@ -846,7 +846,7 @@ const en = {
   'land.s.mood': 'Moodboards',
   'land.s.windows': 'Windows app',
   'land.s.bilingual': 'English & Indonesian',
-  'land.footer': 'Terra Script runs entirely in your browser. Your scripts stay on this computer.',
+  'land.footer': 'Stanza runs entirely in your browser. Your scripts stay on this computer.',
   'land.github': 'Open source on GitHub',
   'land.prev': 'Previous feature',
   'land.next': 'Next feature',
@@ -908,7 +908,7 @@ const en = {
   'rep.noTakes': 'No takes logged yet.',
 
   // .terra in the export dialog
-  'ex.terra': 'Terra Script',
+  'ex.terra': 'Stanza',
   'ex.terraDesc': 'Complete project file. Opens exactly the same on any device.',
   'ex.terraNote': 'A .terra file always contains everything — script, title page, index cards and page layout — so nothing changes when it’s opened on another computer. Open it from the Projects page with “Import file”.',
 
@@ -1236,7 +1236,7 @@ const id: Record<Key, string> = {
   'm.sample': 'Muat naskah contoh',
   'm.about': 'Tentang format skenario',
 
-  'ui.appTitle': 'Terra Script — Penulis Skenario',
+  'ui.appTitle': 'Stanza — Penulis Skenario',
   'ui.docTitle': 'Judul naskah',
   'ui.mainMenu': 'Menu utama',
   'ui.elementTypes': 'Jenis elemen',
@@ -1331,7 +1331,7 @@ const id: Record<Key, string> = {
 
   'about.title': 'Tentang format skenario',
   'about.p1':
-    'Terra Script memformat naskah sesuai standar industri: font Courier 12pt, margin kiri 1,5″, dan indentasi khusus untuk setiap elemen — kira-kira satu halaman sama dengan satu menit layar.',
+    'Stanza memformat naskah sesuai standar industri: font Courier 12pt, margin kiri 1,5″, dan indentasi khusus untuk setiap elemen — kira-kira satu halaman sama dengan satu menit layar.',
   'about.li1': '<b>Scene</b> — <code>INT. RUMAH RANI - MALAM</code>. Lokasi dan waktu.',
   'about.li2': '<b>Action</b> — apa yang terlihat dan terdengar, ditulis dalam kalimat masa kini.',
   'about.li3': '<b>Character → Parenthetical → Dialogue</b> — siapa bicara, bagaimana, dan apa yang diucapkan.',
@@ -1373,7 +1373,7 @@ const id: Record<Key, string> = {
 
   'm.projects': 'Semua proyek…',
   'ui.allProjects': 'Semua proyek',
-  'proj.pageTitle': 'Proyek — Terra Script',
+  'proj.pageTitle': 'Proyek — Stanza',
   'proj.title': 'Proyek kamu',
   'proj.subtitle': 'Naskah tersimpan di browser ini, di komputer ini. Sesekali unduh salinan .terra sebagai cadangan.',
   'proj.new': 'Proyek baru',
@@ -1954,7 +1954,7 @@ const id: Record<Key, string> = {
   'bk.off': 'Jangan ingatkan untuk proyek ini',
   'bk.saved': 'Backup diunduh. Simpan file .terra di tempat yang aman.',
   'first.title': 'Naskahmu tersimpan di komputer ini',
-  'first.body': 'Terra Script menyimpan pekerjaanmu di browser ini, bukan online. Kalau data browsing dihapus, memakai jendela privat, atau pindah browser/perangkat, naskahnya tidak akan terlihat di sana.',
+  'first.body': 'Stanza menyimpan pekerjaanmu di browser ini, bukan online. Kalau data browsing dihapus, memakai jendela privat, atau pindah browser/perangkat, naskahnya tidak akan terlihat di sana.',
   'first.tip': 'Sesekali unduh backup .terra (File → Unduh) — kami akan mengingatkan kalau sudah lama.',
   'first.ok': 'Mengerti',
   'promo.title': 'Mau naskahmu tersimpan permanen?',
@@ -1967,7 +1967,7 @@ const id: Record<Key, string> = {
   'proj.bkNever': 'Belum di-backup',
   'proj.bkStale': 'Berubah sejak backup',
   'proj.bkOk': 'Di-backup {time}',
-  'land.pageTitle': 'Terra Script — Tulis, susun, dan syuting skenariomu',
+  'land.pageTitle': 'Stanza — Tulis, susun, dan syuting skenariomu',
   'intro.sub': 'Dari draft pertama sampai take terakhir',
   'intro.skip': 'Lewati',
   'land.openApp': 'Buka aplikasi',
@@ -1979,7 +1979,7 @@ const id: Record<Key, string> = {
   'land.h1c': 'Shoot it.',
   'land.slug': 'INT. BROWSER KAMU — SIANG',
   'land.slug2': 'EXT. PERLENGKAPAN — LANJUTAN',
-  'land.lead': 'Terra Script memformat skenariomu sesuai standar industri saat kamu mengetik, menyusun scene sebagai kartu, dan mencatat take di lokasi syuting — semuanya tersimpan di komputermu sendiri.',
+  'land.lead': 'Stanza memformat skenariomu sesuai standar industri saat kamu mengetik, menyusun scene sebagai kartu, dan mencatat take di lokasi syuting — semuanya tersimpan di komputermu sendiri.',
   'land.start': 'Mulai menulis',
   'land.continue1': 'Buka proyek saya',
   'land.continue': 'Buka {n} proyek saya',
@@ -2007,7 +2007,7 @@ const id: Record<Key, string> = {
   'land.f8d': 'Stripboard dari scene-scene kamu, tabel aktor per hari, dan call sheet yang terisi sendiri — ditambah wardrobe, budget, dan moodboard.',
   'land.f9t': 'Impor PDF & JSON',
   'land.f9d': 'Masukkan naskah PDF atau JSON dari aplikasi lain: setiap baris dikenali sebagai elemen yang tepat, siap diedit.',
-  'land.sliderLabel': 'Yang bisa dilakukan Terra Script',
+  'land.sliderLabel': 'Yang bisa dilakukan Stanza',
   'land.s.contd': '(MORE) & (CONT’D) otomatis',
   'land.s.stripboard': 'Stripboard',
   'land.s.callsheet': 'Call sheet',
@@ -2016,7 +2016,7 @@ const id: Record<Key, string> = {
   'land.s.mood': 'Moodboard',
   'land.s.windows': 'Aplikasi Windows',
   'land.s.bilingual': 'Inggris & Indonesia',
-  'land.footer': 'Terra Script berjalan sepenuhnya di browser. Naskahmu tetap di komputer ini.',
+  'land.footer': 'Stanza berjalan sepenuhnya di browser. Naskahmu tetap di komputer ini.',
   'land.github': 'Kode sumber terbuka di GitHub',
   'land.prev': 'Fitur sebelumnya',
   'land.next': 'Fitur berikutnya',
@@ -2075,7 +2075,7 @@ const id: Record<Key, string> = {
   'rep.colStatus': 'Status',
   'rep.noTakes': 'Belum ada take tercatat.',
 
-  'ex.terra': 'Terra Script',
+  'ex.terra': 'Stanza',
   'ex.terraDesc': 'File proyek lengkap. Terbuka persis sama di perangkat mana pun.',
   'ex.terraNote': 'File .terra selalu berisi semuanya — naskah, halaman judul, kartu scene, dan tata letak halaman — jadi tidak ada yang berubah saat dibuka di komputer lain. Buka lewat halaman Projects dengan “Impor file”.',
 

@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Terra Script",
-  "mainBinaryName": "terra-script",
-  "version": "1.0.41",
+  "productName": "Stanza",
+  "mainBinaryName": "stanza",
+  "version": "0.9.0",
   "identifier": "com.terrascript.desktop",
   "build": {
     "frontendDist": "../dist",
@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Terra Script",
+        "title": "Stanza",
         "url": "projects",
         "width": 1280,
         "height": 820,
@@ -32,7 +32,7 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
-    "publisher": "Terra Script",
+    "publisher": "Terra Interactive",
     "category": "Productivity",
     "shortDescription": "Screenwriting: write, plan and shoot your screenplay",
     "icon": [

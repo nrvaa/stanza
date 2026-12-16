@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import HeadBoot from '../components/HeadBoot.astro';
 import Logo from '../components/Logo.astro';
+import Brand from '../components/Brand.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import Loader from '../components/Loader.astro';
 import DesktopPromo from '../components/DesktopPromo.astro';
@@ -21,7 +22,7 @@ const UPLOAD =
     <header class="topbar sticky top-0 z-10">
       <div class="flex items-center gap-3 px-4 h-14 max-w-6xl mx-auto">
         <a href="/" class="home-link">
-          <Logo id="hdr" class="brand-logo brand-logo-lg" />
+          <Brand id="hdr" large />
         </a>
         <div class="ml-auto flex items-center gap-2">
           <label class="sr-only" for="lang-select" data-i18n="proj.language">{T('proj.language')}</label>
@@ -81,7 +82,7 @@ const UPLOAD =
       <ul id="proj-grid" class="proj-grid" aria-live="polite"></ul>
 
       <section id="proj-empty" class="proj-empty" hidden>
-        <div class="proj-empty-art" aria-hidden="true"><Logo id="empty" variant="mark" /></div>
+        <div class="proj-empty-art" aria-hidden="true"><Logo id="empty" variant="mark" size={34} /></div>
         <h2 class="text-xl font-semibold" id="empty-title">{T('proj.empty')}</h2>
         <p class="text-muted max-w-md" id="empty-hint">{T('proj.emptyHint')}</p>
         <div class="flex flex-wrap justify-center gap-2 mt-2">

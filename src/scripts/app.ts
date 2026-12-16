@@ -400,7 +400,7 @@ function replaceDoc(doc: { titlePage?: Partial<TitlePage>; blocks: Block[] }) {
 }
 
 function updateDocTitle() {
-  document.title = titlePage.title.trim() ? `${titlePage.title} — Terra Script` : t('ui.appTitle');
+  document.title = titlePage.title.trim() ? `${titlePage.title} — Stanza` : t('ui.appTitle');
 }
 
 /* -------------------------------------------------------------------- */

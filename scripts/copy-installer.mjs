@@ -1,10 +1,10 @@
-// The landing page's "Download for Windows" button serves public/downloads/TerraScript-Setup.exe.
+// The landing page's "Download for Windows" button serves public/downloads/Stanza-Setup.exe.
 //   node scripts/copy-installer.mjs         copy the freshly built NSIS installer there (after `tauri build`)
 //   node scripts/copy-installer.mjs --strip  remove it from dist/, so the desktop app doesn't bundle its own installer
 import fs from 'node:fs';
 import path from 'node:path';
 
-const OUT = 'public/downloads/TerraScript-Setup.exe';
+const OUT = 'public/downloads/Stanza-Setup.exe';
 
 if (process.argv.includes('--strip')) {
   fs.rmSync('dist/downloads', { recursive: true, force: true });

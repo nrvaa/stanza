@@ -5,7 +5,7 @@ import '../styles/find.css';
 import '@fontsource/caveat/latin-500.css';
 import '@fontsource/caveat/latin-600.css';
 import HeadBoot from '../components/HeadBoot.astro';
-import Logo from '../components/Logo.astro';
+import Brand from '../components/Brand.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import Loader from '../components/Loader.astro';
 import FindBar from '../components/FindBar.astro';
@@ -138,7 +138,7 @@ const menus: { id: string; key: Key; items: Item[] }[] = [
     <header class="topbar shrink-0">
       <div class="flex items-center gap-3 px-3 h-11">
         <a href="/projects?tab=song" class="home-link shrink-0" title={T('ui.allProjects')} data-i18n-title="ui.allProjects">
-          <Logo id="hdr" class="brand-logo" />
+          <Brand id="hdr" />
         </a>
         <span class="sg-badge" id="sg-badge"><span set:html={ICON.chords} /><span id="sg-badge-text" data-i18n="song.mode">{T('song.mode')}</span></span>
         <!-- The song's title, or the album's in an album (song-app.ts sets the placeholder and label). -->
@@ -319,7 +319,7 @@ const menus: { id: string; key: Key; items: Item[] }[] = [
         <fieldset class="sg-radio-group">
           <label class="sg-radio"><input type="radio" name="fmt" value="pdf" checked /><span><b>PDF</b> <span class="text-muted" data-i18n="song.pdfDesc">{T('song.pdfDesc')}</span></span></label>
           <label class="sg-radio"><input type="radio" name="fmt" value="txt" /><span><b data-i18n="ex.txt">{T('ex.txt')}</b> <span class="text-muted">.txt</span></span></label>
-          <label class="sg-radio"><input type="radio" name="fmt" value="terra" /><span><b>Terra Script</b> <span class="text-muted" data-i18n="song.terraDesc">{T('song.terraDesc')}</span></span></label>
+          <label class="sg-radio"><input type="radio" name="fmt" value="terra" /><span><b>Stanza</b> <span class="text-muted" data-i18n="song.terraDesc">{T('song.terraDesc')}</span></span></label>
         </fieldset>
         <label class="rc-check"><input type="checkbox" name="chords" checked /><span data-i18n="song.withChords">{T('song.withChords')}</span></label>
         <div class="flex justify-end gap-2">

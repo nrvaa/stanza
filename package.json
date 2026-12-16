@@ -1,10 +1,10 @@
 {
-  "name": "terra-script",
+  "name": "stanza",
   "type": "module",
-  "version": "1.0.41",
-  "description": "A free, open-source screenwriting app that runs in the browser or as a Windows desktop app.",
+  "version": "0.9.0",
+  "description": "Stanza by Terra Interactive: a free, open-source screenwriting and songwriting app that runs in the browser or as a Windows desktop app.",
   "license": "MIT",
-  "author": "nrvaa",
+  "author": "Terra Interactive",
   "homepage": "https://github.com/nrvaa/terra-script#readme",
   "repository": {
     "type": "git",

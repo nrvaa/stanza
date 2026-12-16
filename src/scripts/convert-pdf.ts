@@ -1,5 +1,5 @@
 /**
- * Read a screenplay PDF back into Terra Script blocks.
+ * Read a screenplay PDF back into Stanza blocks.
  *
  * A PDF has no idea what a "character" or a "scene" is: it only has text at
  * positions. Screenplays are laid out on a strict grid though, so the type of

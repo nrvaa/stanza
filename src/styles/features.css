@@ -280,7 +280,7 @@
 }
 
 /* Toggle switch — adapted from Uiverse.io by Galahhad, recoloured to the
-   Terra purple. The input stays focusable (visually hidden) for keyboards. */
+   Stanza red. The input stays focusable (visually hidden) for keyboards. */
 .tswitch {
   /* switch */
   --switch-width: 46px;

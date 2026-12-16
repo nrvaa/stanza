@@ -6,7 +6,7 @@
  */
 import { isDesktop } from './save-file';
 
-export const DESKTOP_APP_URL = '/downloads/TerraScript-Setup.exe';
+export const DESKTOP_APP_URL = '/downloads/Stanza-Setup.exe';
 const DISMISS_KEY = 'tewrite:desktopPromoHidden';
 
 /** The installer is Windows-only: don't offer it on macOS, Linux or phones. */

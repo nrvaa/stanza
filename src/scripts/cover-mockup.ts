@@ -75,9 +75,9 @@ function drawCover(ctx: Ctx, img: HTMLImageElement | null, x: number, y: number,
     return;
   }
   const g = ctx.createLinearGradient(x, y, x + s, y + s);
-  g.addColorStop(0, '#6a2ed8');
-  g.addColorStop(0.55, '#a78bfa');
-  g.addColorStop(1, '#f0abfc');
+  g.addColorStop(0, '#b22c2c');
+  g.addColorStop(0.55, '#f29393');
+  g.addColorStop(1, '#f6b1b1');
   ctx.fillStyle = g;
   ctx.fillRect(x, y, s, s);
   ctx.fillStyle = 'rgba(255,255,255,0.92)';
@@ -128,14 +128,14 @@ function background(ctx: Ctx, img: HTMLImageElement | null, bg: MockupBg) {
     const s = Math.max(W, H) * 1.3;
     drawCover(ctx, img, (W - s) / 2, (H - s) / 2, s, { title: '', artist: '', kind: '' });
     ctx.restore();
-    ctx.fillStyle = 'rgba(10,8,16,0.28)';
+    ctx.fillStyle = 'rgba(15,9,9,0.28)';
     ctx.fillRect(0, 0, W, H);
     return;
   }
   const dark = bg !== 'light';
   const g = ctx.createRadialGradient(W * 0.5, H * 0.42, 80, W * 0.5, H * 0.5, W * 0.75);
-  g.addColorStop(0, dark ? '#2a2438' : '#ffffff');
-  g.addColorStop(1, dark ? '#0f0d15' : '#e7e3ee');
+  g.addColorStop(0, dark ? '#372626' : '#ffffff');
+  g.addColorStop(1, dark ? '#140e0e' : '#ede4e4');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 }
@@ -230,7 +230,7 @@ function cd(ctx: Ctx, img: HTMLImageElement | null, text: MockupText) {
   if ('createConicGradient' in ctx) {
     // the rainbow shimmer of a CD
     const g = ctx.createConicGradient(0.4, cx, cy);
-    [['#e6e8ee', 0], ['#c9f2ff', 0.12], ['#fbe1ff', 0.25], ['#fff7cf', 0.38], ['#e6e8ee', 0.5], ['#d2fff0', 0.62], ['#e7d8ff', 0.78], ['#e6e8ee', 1]].forEach(([c, o]) => g.addColorStop(o as number, c as string));
+    [['#e6e8ee', 0], ['#c9f2ff', 0.12], ['#fde3e3', 0.25], ['#fff7cf', 0.38], ['#e6e8ee', 0.5], ['#d2fff0', 0.62], ['#fcdbdb', 0.78], ['#e6e8ee', 1]].forEach(([c, o]) => g.addColorStop(o as number, c as string));
     ctx.fillStyle = g;
     ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
   }
@@ -245,7 +245,7 @@ function cd(ctx: Ctx, img: HTMLImageElement | null, text: MockupText) {
   ctx.fill();
   ctx.beginPath();
   ctx.arc(cx, cy, 24, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(20,18,26,0.55)';
+  ctx.fillStyle = 'rgba(25,19,19,0.55)';
   ctx.fill();
   // the jewel case: hinge on the left, cover behind clear plastic
   shadow(ctx, 50, 24, 0.45);
@@ -297,7 +297,7 @@ function phone(ctx: Ctx, img: HTMLImageElement | null, text: MockupText) {
   ctx.save();
   rrect(ctx, sx, sy, sw, sh, 70);
   ctx.clip();
-  ctx.fillStyle = '#16131f';
+  ctx.fillStyle = '#1e1414';
   ctx.fillRect(sx, sy, sw, sh);
   if (img && 'filter' in ctx) {
     ctx.save();
@@ -369,7 +369,7 @@ function phone(ctx: Ctx, img: HTMLImageElement | null, text: MockupText) {
   ctx.beginPath();
   ctx.arc(mid, cy, 52, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#16131f';
+  ctx.fillStyle = '#1e1414';
   tri(mid - 14, 1, 22);
   ctx.fillStyle = '#fff';
   tri(mid - 150, -1, 20);

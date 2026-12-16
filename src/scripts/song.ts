@@ -522,7 +522,7 @@ export type InlineImages = Record<string, string>;
 
 export function serializeSong(doc: SongDoc, images?: InlineImages): string {
   return JSON.stringify(
-    { format: SONG_FORMAT, version: 1, app: 'Terra Script', exportedAt: new Date().toISOString(), song: doc, ...(images && Object.keys(images).length ? { images } : {}) },
+    { format: SONG_FORMAT, version: 1, app: 'Stanza', exportedAt: new Date().toISOString(), song: doc, ...(images && Object.keys(images).length ? { images } : {}) },
     null,
     2,
   );
@@ -610,7 +610,7 @@ export const ALBUM_FORMAT = 'terra-album';
 
 export function serializeAlbum(a: AlbumDoc, images?: InlineImages): string {
   return JSON.stringify(
-    { format: ALBUM_FORMAT, version: 1, app: 'Terra Script', exportedAt: new Date().toISOString(), album: a, ...(images && Object.keys(images).length ? { images } : {}) },
+    { format: ALBUM_FORMAT, version: 1, app: 'Stanza', exportedAt: new Date().toISOString(), album: a, ...(images && Object.keys(images).length ? { images } : {}) },
     null,
     2,
   );
@@ -651,7 +651,7 @@ export function sampleSong(lang: SongLang): SongDoc {
     return {
       version: 1,
       title: 'Lampu Kota',
-      writer: 'Terra Script',
+      writer: 'Stanza',
       key: 'G',
       bpm: '92',
       time: '4/4',
@@ -697,7 +697,7 @@ export function sampleSong(lang: SongLang): SongDoc {
   return {
     version: 1,
     title: 'City Lights',
-    writer: 'Terra Script',
+    writer: 'Stanza',
     key: 'G',
     bpm: '92',
     time: '4/4',

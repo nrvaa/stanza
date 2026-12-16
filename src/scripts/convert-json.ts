@@ -1,5 +1,5 @@
 /**
- * Read a screenplay from "any reasonable" JSON into Terra Script blocks.
+ * Read a screenplay from "any reasonable" JSON into Stanza blocks.
  *
  * Accepted shapes (mixed freely, nested at any depth):
  *  - a list of elements: [{ "type": "scene", "text": "INT. HOUSE - DAY" }, …]

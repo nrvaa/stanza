@@ -672,7 +672,7 @@ export function serializeTerra(doc: ScriptDoc): string {
     {
       format: TERRA_FORMAT,
       version: TERRA_VERSION,
-      app: 'Terra Script',
+      app: 'Stanza',
       exportedAt: new Date().toISOString(),
       titlePage: doc.titlePage,
       layout: doc.layout,

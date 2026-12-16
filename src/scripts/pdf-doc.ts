@@ -162,7 +162,7 @@ export class PdfDoc {
     add(''); // pages
     add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
     add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-    add(`<< /Title ${pdfString(this.title)} /Creator (Terra Script) /Producer (Terra Script) >>`);
+    add(`<< /Title ${pdfString(this.title)} /Creator (Stanza) /Producer (Stanza by Terra Interactive) >>`);
     const kids: number[] = [];
     this.pages.forEach((ops, i) => {
       const foot = this.footer?.(i + 1, total);

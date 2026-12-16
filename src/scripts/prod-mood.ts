@@ -107,7 +107,7 @@ export function createMoodboard(api: ProdApi): Section {
           if (files.length) void addImages(files);
         });
       } else if (act === 'add-color' || act === 'add-note') {
-        const it: MoodItem = act === 'add-color' ? { id: newId(), kind: 'color', color: '#6a2ed8' } : { id: newId(), kind: 'note', text: '' };
+        const it: MoodItem = act === 'add-color' ? { id: newId(), kind: 'color', color: '#b22c2c' } : { id: newId(), kind: 'note', text: '' };
         api.update((p) => current(p)?.items.push(it));
         requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-item="${it.id}"] ${act === 'add-color' ? 'input[type=color]' : 'textarea'}`)?.focus());
       } else if (itemId && act === 'mood-del') {

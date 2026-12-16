@@ -9,7 +9,7 @@
 export const isDesktop = () => typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 
 const FILTER_NAMES: Record<string, string> = {
-  terra: 'Terra Script project',
+  terra: 'Stanza project',
   pdf: 'PDF document',
   fountain: 'Fountain screenplay',
   txt: 'Plain text',

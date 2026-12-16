@@ -14,7 +14,7 @@ const MARGIN = 54; // 0.75in
 const SIZE = 11; // lyrics and chords
 const CHAR = SIZE * 0.6;
 const LEAD = 13.5;
-const ACCENT = '0.416 0.18 0.847'; // Terra purple
+const ACCENT = '0.698 0.173 0.173'; // Stanza red (#B22C2C), as in the logo
 const num = (n: number) => (Math.round(n * 100) / 100).toString();
 
 export interface SongPdfOptions {
@@ -162,7 +162,7 @@ class Writer {
     add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'); // 4
     add('<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>'); // 5
     add('<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>'); // 6
-    add(`<< /Title ${pdfString(title)} /Creator (Terra Script) /Producer (Terra Script) >>`); // 7
+    add(`<< /Title ${pdfString(title)} /Creator (Stanza) /Producer (Stanza by Terra Interactive) >>`); // 7
     let xobj = '';
     if (this.cover) {
       const data = hex(this.cover.jpeg) + '>';

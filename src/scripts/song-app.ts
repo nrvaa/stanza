@@ -481,7 +481,7 @@ function renderChrome() {
   stage.classList.toggle('no-chords', !showChords);
   stage.classList.toggle('is-scroll', scrollMode());
   stage.style.setProperty('--sg-zoom', String(zoom));
-  document.title = `${(album ? album.title : doc.title).trim() || t(album ? 'mus.albumUntitled' : 'song.untitled')} — Terra Script`;
+  document.title = `${(album ? album.title : doc.title).trim() || t(album ? 'mus.albumUntitled' : 'song.untitled')} — Stanza`;
   renderAlbum();
   syncCover();
   renderCredits();
@@ -2326,7 +2326,7 @@ for (const d of document.querySelectorAll('dialog')) {
 function translate() {
   applyI18n();
   renderPaperStatus();
-  document.title = `${doc?.title.trim() || t('song.pageTitle')} — Terra Script`;
+  document.title = `${doc?.title.trim() || t('song.pageTitle')} — Stanza`;
   document.documentElement.classList.remove('i18n-pending');
 }
 
