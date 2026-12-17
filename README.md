@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-web%20%7C%20Windows-lightgrey)](#download)
 [![Languages](https://img.shields.io/badge/UI-English%20%7C%20Indonesian-green)](#translations)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/varreladitya)
 
 [Download](#download) · [Features](#features) · [Development](#development) · [Contributing](#contributing) · [Support the project](#support-the-project)
 
@@ -145,7 +146,13 @@ When you send a pull request:
 
 ## Support the project
 
-Stanza is free and will stay free. If it helps your writing and you would like to chip in, you can scan this QRIS with any Indonesian e-wallet or banking app (GoPay, OVO, DANA, ShopeePay, BCA, Mandiri, BNI, BRI and others). It is completely optional, and thank you!
+Stanza is free and will stay free. If it helps your writing and you would like to chip in, it is completely optional, and thank you!
+
+**From anywhere:** donate on Ko-fi with a card or PayPal.
+
+[![Support Stanza on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/varreladitya)
+
+**In Indonesia:** scan this QRIS with any e-wallet or banking app (GoPay, OVO, DANA, ShopeePay, BCA, Mandiri, BNI, BRI and others).
 
 <p align="center">
   <img src="src/img/qris.png" alt="QRIS for donations to Stanza" width="280">
@@ -153,7 +160,7 @@ Stanza is free and will stay free. If it helps your writing and you would like t
 
 Donations currently go to the developer's personal account, as Terra Interactive does not have its own account yet.
 
-Not in Indonesia, or prefer not to donate? Starring the repository, reporting bugs and telling other writers about Stanza help just as much.
+Prefer not to donate? Starring the repository, reporting bugs and telling other writers about Stanza help just as much.
 
 ## Credits
 

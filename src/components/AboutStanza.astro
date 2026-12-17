@@ -5,8 +5,8 @@
  * Open it with any element carrying data-open-about ("donate" scrolls to the QRIS),
  * or by calling openAbout() from ../scripts/about.
  *
- * QRIS: put the image at src/img/qris.png (or .jpg/.jpeg/.webp). Without one,
- * the donation block is left out.
+ * QRIS: put the image at src/img/qris.png (or .jpg/.jpeg/.webp). Ko-fi: KOFI_URL.
+ * Without either, the donation block is left out.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
@@ -22,6 +22,8 @@ const found = Object.values(
 );
 const qris = found[0];
 const REPO = 'https://github.com/nrvaa/terra-script';
+/** Donations from outside Indonesia. Set to '' to hide the button. */
+const KOFI_URL = 'https://ko-fi.com/varreladitya';
 ---
 
 <dialog id="dlg-stanza" class="dialog about-stanza" aria-labelledby="as-title">
@@ -38,13 +40,24 @@ const REPO = 'https://github.com/nrvaa/terra-script';
     </div>
 
     {
-      qris && (
+      (qris || KOFI_URL) && (
         <section class="as-donate" id="as-donate">
           <div class="as-donate-text">
             <h3 data-i18n="ab.donateTitle">{T('ab.donateTitle')}</h3>
             <p data-i18n="ab.donateBody">{T('ab.donateBody')}</p>
+            {
+              KOFI_URL && (
+                <div class="as-kofi">
+                  <a class="as-kofi-btn" href={KOFI_URL} target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>
+                    <span data-i18n="ab.kofi">{T('ab.kofi')}</span>
+                  </a>
+                  <span class="as-kofi-note" data-i18n="ab.kofiNote">{T('ab.kofiNote')}</span>
+                </div>
+              )
+            }
           </div>
-          <Image class="as-qris" src={qris} width={Math.min(qris.width, 480)} format="png" alt="QRIS" loading="lazy" />
+          {qris && <Image class="as-qris" src={qris} width={Math.min(qris.width, 480)} format="png" alt="QRIS" loading="lazy" />}
         </section>
       )
     }
@@ -68,6 +81,7 @@ const REPO = 'https://github.com/nrvaa/terra-script';
 
 <script>
   import { openAbout } from '../scripts/about';
+  import '../scripts/external-links';
   const hasQris = !!document.getElementById('as-donate');
   for (const el of document.querySelectorAll<HTMLElement>('[data-open-about]')) {
     if (el.dataset.openAbout === 'donate' && !hasQris) {
