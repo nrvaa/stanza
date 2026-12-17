@@ -5,6 +5,7 @@
  * typing only updates the counts around it.
  */
 import { applyI18n, getLang, setLang, t, type Key, type Lang } from './i18n';
+import { openAbout } from './about';
 import { saveFile } from './save-file';
 import {
   addSongsToAlbum,
@@ -2258,6 +2259,7 @@ const actions: Record<string, () => void> = {
     commit();
   },
   shortcuts: () => $<HTMLDialogElement>('#dlg-song-help').showModal(),
+  'about-stanza': () => openAbout(),
 };
 for (const k of SECTION_KINDS) actions[`add-${k.kind}`] = () => addSection(k.kind);
 

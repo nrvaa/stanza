@@ -41,6 +41,7 @@ import {
 import { buildPrintHtml } from './print';
 import { saveFile } from './save-file';
 import { PLACEHOLDER_TYPES, applyI18n, getLang, sampleScript, setLang, t, type Key, type Lang } from './i18n';
+import { openAbout } from './about';
 import {
   ASPECT_RATIO,
   ELEMENTS,
@@ -1498,6 +1499,7 @@ const actions: Record<string, () => void> = {
   'report-stats': () => showReport('stats'),
   shortcuts: () => $<HTMLDialogElement>('#dlg-help').showModal(),
   about: () => $<HTMLDialogElement>('#dlg-about').showModal(),
+  'about-stanza': () => openAbout(),
   'load-sample': () => {
     if (confirm(t('confirm.sample'))) openSample();
   },

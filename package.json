@@ -24,7 +24,8 @@
     "astro": "astro",
     "desktop:dev": "tauri dev",
     "desktop:build": "tauri build && node scripts/copy-installer.mjs",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "licenses": "node scripts/gen-licenses.mjs"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.3.0",

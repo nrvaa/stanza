@@ -9,6 +9,7 @@ import Brand from '../components/Brand.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import Loader from '../components/Loader.astro';
 import FindBar from '../components/FindBar.astro';
+import AboutStanza from '../components/AboutStanza.astro';
 import { en_ as T, type Key } from '../scripts/i18n';
 import { SECTION_KINDS } from '../scripts/song';
 
@@ -122,7 +123,7 @@ const menus: { id: string; key: Key; items: Item[] }[] = [
   {
     id: 'help',
     key: 'menu.help',
-    items: [{ key: 'm.shortcuts', action: 'shortcuts', kbd: 'Ctrl+/' }],
+    items: [{ key: 'm.shortcuts', action: 'shortcuts', kbd: 'Ctrl+/' }, 'sep', { key: 'ab.menu', action: 'about-stanza' }],
   },
 ];
 ---
@@ -360,6 +361,8 @@ const menus: { id: string; key: Key; items: Item[] }[] = [
     </dialog>
 
     <!-- Shortcuts -->
+    <AboutStanza />
+
     <dialog id="dlg-song-help" class="dialog dialog-wide">
       <form method="dialog">
         <h2 class="text-lg font-semibold mb-3" data-i18n="help.title">{T('help.title')}</h2>

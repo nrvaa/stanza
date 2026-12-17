@@ -1,0 +1,82 @@
+---
+/**
+ * "About Stanza" dialog: version, MIT license, optional QRIS donation and the
+ * third-party licenses (public/licenses.txt, made by scripts/gen-licenses.mjs).
+ * Open it with any element carrying data-open-about ("donate" scrolls to the QRIS),
+ * or by calling openAbout() from ../scripts/about.
+ *
+ * QRIS: put the image at src/img/qris.png (or .jpg/.jpeg/.webp). Without one,
+ * the donation block is left out.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Logo from './Logo.astro';
+import TerraInteractive from './TerraInteractive.astro';
+import { en_ as T } from '../scripts/i18n';
+import tauriConf from '../../src-tauri/tauri.conf.json';
+
+const RELEASE_CHANNEL = 'Beta';
+const version = [RELEASE_CHANNEL, tauriConf.version].filter(Boolean).join(' ');
+const found = Object.values(
+  import.meta.glob<ImageMetadata>('../img/qris.{png,jpg,jpeg,webp}', { eager: true, import: 'default' }),
+);
+const qris = found[0];
+const REPO = 'https://github.com/nrvaa/terra-script';
+---
+
+<dialog id="dlg-stanza" class="dialog about-stanza" aria-labelledby="as-title">
+  <form method="dialog" class="about-stanza-body">
+    <div class="as-head">
+      <Logo id="about" class="as-logo" size={34} />
+      <div>
+        <h2 id="as-title" class="sr-only" data-i18n="ab.menu">{T('ab.menu')}</h2>
+        <p class="as-tag" data-i18n="ab.tagline">{T('ab.tagline')}</p>
+        <p class="as-meta">
+          <span data-i18n="ab.version">{T('ab.version')}</span> {version}{' · '}<span class="as-by">by <TerraInteractive id="about-ti" class="as-ti" /></span>
+        </p>
+      </div>
+    </div>
+
+    {
+      qris && (
+        <section class="as-donate" id="as-donate">
+          <div class="as-donate-text">
+            <h3 data-i18n="ab.donateTitle">{T('ab.donateTitle')}</h3>
+            <p data-i18n="ab.donateBody">{T('ab.donateBody')}</p>
+          </div>
+          <Image class="as-qris" src={qris} width={Math.min(qris.width, 480)} format="png" alt="QRIS" loading="lazy" />
+        </section>
+      )
+    }
+
+    <p class="as-license">
+      <span data-i18n="ab.license">{T('ab.license')}</span>
+      <a href={REPO} target="_blank" rel="noopener" data-i18n="ab.source">{T('ab.source')}</a>
+    </p>
+
+    <details class="as-licenses" id="as-licenses">
+      <summary data-i18n="ab.licenses">{T('ab.licenses')}</summary>
+      <p class="as-muted" data-i18n="ab.licensesBody">{T('ab.licensesBody')}</p>
+      <pre class="as-pre" tabindex="0"></pre>
+    </details>
+
+    <div class="flex justify-end pt-1">
+      <button class="btn btn-primary"><span data-i18n="btn.close">{T('btn.close')}</span></button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  import { openAbout } from '../scripts/about';
+  const hasQris = !!document.getElementById('as-donate');
+  for (const el of document.querySelectorAll<HTMLElement>('[data-open-about]')) {
+    if (el.dataset.openAbout === 'donate' && !hasQris) {
+      el.hidden = true;
+      continue;
+    }
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      openAbout(el.dataset.openAbout === 'donate');
+    });
+  }
+</script>

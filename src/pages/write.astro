@@ -10,6 +10,7 @@ import ThemeSwitch from '../components/ThemeSwitch.astro';
 import Loader from '../components/Loader.astro';
 import DesktopPromo from '../components/DesktopPromo.astro';
 import FindBar from '../components/FindBar.astro';
+import AboutStanza from '../components/AboutStanza.astro';
 import { ELEMENTS, DUAL_ICON } from '../scripts/types';
 import { en_ as T, type Key } from '../scripts/i18n';
 
@@ -178,6 +179,8 @@ const menus: { id: string; key: Key; items: Item[] }[] = [
       { key: 'm.shortcuts', action: 'shortcuts', kbd: 'Ctrl+/' },
       { key: 'm.sample', action: 'load-sample' },
       { key: 'm.about', action: 'about' },
+      'sep',
+      { key: 'ab.menu', action: 'about-stanza' },
     ],
   },
 ];
@@ -555,6 +558,8 @@ const hintKey = (type: string) => `hint.${type}` as Key;
         <div class="flex justify-end pt-2"><button class="btn btn-primary"><span data-i18n="btn.close">{T('btn.close')}</span></button></div>
       </form>
     </dialog>
+
+    <AboutStanza />
 
     <div id="print-root" aria-hidden="true"></div>
 
