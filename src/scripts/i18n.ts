@@ -852,6 +852,36 @@ const en = {
   'land.github': 'Open source on GitHub',
   'land.about': 'About & licenses',
   'land.donate': 'Donate',
+  // Landing page: FAQ
+  'faq.slug': 'INT. THE Q&A — LATER',
+  'faq.title': 'Questions that come up',
+  'faq.q1': 'Is Stanza really free?',
+  'faq.a1':
+    'Yes. Stanza is free and open source (MIT license): no account, no ads and no trial period. If it helps your writing you can chip in with the Donate link at the bottom of this page, but that is entirely optional.',
+  'faq.q2': 'Where is my writing saved? Is anything uploaded?',
+  'faq.a2':
+    'Nothing is uploaded. Stanza has no account and no server, so your scripts and songs stay on your own computer. In the browser they are kept in that browser’s storage; in the desktop app they are saved on your PC.',
+  'faq.q3': 'Browser or desktop app: which should I use?',
+  'faq.a3':
+    'Try the browser first: no install needed. For real projects, get the Windows app. Browser storage is limited and your work disappears if you clear the browser’s data or write in a private window, while the app saves to your PC with no browser limits and works offline. To move a project between the two, use <b>Download .terra</b> in one and <b>Import file</b> in the other.',
+  'faq.q4': 'Why does Windows warn me when I run the installer?',
+  'faq.a4':
+    'The installer isn’t code-signed yet, because a signing certificate costs money. Windows SmartScreen shows “Windows protected your PC” for any unsigned app: choose <b>More info</b>, then <b>Run anyway</b>. Stanza’s code is open for anyone to read on <a href="https://github.com/nrvaa/terra-script" target="_blank" rel="noopener">GitHub</a>; only download the installer from this site or from GitHub releases.',
+  'faq.q5': 'Does it work on Mac, Linux or iPad?',
+  'faq.a5':
+    'The desktop app is for Windows 10 and 11 only, for now. The browser version runs in any modern browser, so it works on Mac, Linux and tablets such as the iPad too, and the layout adapts to the screen. On a phone it is fine for quick edits, but a bigger screen is nicer for long scripts.',
+  'faq.q6': 'Is Stanza only for screenplays?',
+  'faq.a6':
+    'No. There is a separate songwriting editor: write lyrics in sections (verse, chorus, bridge…), put chords above the syllables, transpose the whole song, see syllable counts and rhymes, group songs into albums or EPs with cover art, and credit several writers. Open it from the Songs tab on the Projects page.',
+  'faq.q7': 'What files can I import and export?',
+  'faq.a7':
+    'Screenplays: export to PDF, Fountain and plain text, and open .terra, Fountain, plain-text files, screenplay PDFs and screenplay JSON. Export to Fountain to carry on in Final Draft, Highland and others. Songs and albums: export to PDF, plain text and .terra.',
+  'faq.q8': 'Can I trust it with my real work? It says beta.',
+  'faq.a8':
+    'Stanza is in beta: people use it day to day, but things can still change between releases. Your work lives on your own device, so keep a backup: <b>File → Download</b> saves a .terra copy, and Stanza reminds you when it has been a while. Found a bug? Please <a href="https://github.com/nrvaa/terra-script/issues" target="_blank" rel="noopener">open an issue</a>.',
+  'faq.q9': 'Who makes Stanza, and how can I help?',
+  'faq.a9':
+    'Stanza is made by Terra Interactive and developed in the open on <a href="https://github.com/nrvaa/terra-script" target="_blank" rel="noopener">GitHub</a>. You can help by reporting bugs, suggesting features, translating the interface (English and Indonesian for now), telling other writers about it, or donating, which is optional.',
   'ab.menu': 'About Stanza',
   'ab.tagline': 'Screenwriting and songwriting, free and open source.',
   'ab.version': 'Version',
@@ -2039,6 +2069,36 @@ const id: Record<Key, string> = {
   'land.github': 'Kode sumber terbuka di GitHub',
   'land.about': 'Tentang & lisensi',
   'land.donate': 'Donasi',
+  // Landing page: FAQ
+  'faq.slug': 'INT. TANYA JAWAB — KEMUDIAN',
+  'faq.title': 'Pertanyaan yang sering muncul',
+  'faq.q1': 'Apakah Stanza benar-benar gratis?',
+  'faq.a1':
+    'Ya. Stanza gratis dan open source (lisensi MIT): tanpa akun, tanpa iklan, tanpa masa percobaan. Kalau Stanza membantu tulisanmu, kamu boleh ikut mendukung lewat tautan Donasi di bagian bawah halaman ini. Sepenuhnya opsional.',
+  'faq.q2': 'Di mana tulisanku disimpan? Apakah ada yang diunggah?',
+  'faq.a2':
+    'Tidak ada yang diunggah. Stanza tidak punya akun maupun server, jadi naskah dan lagumu tetap di komputermu sendiri. Di browser, datanya disimpan di penyimpanan browser itu; di aplikasi desktop, disimpan langsung di <span class="nw">PC-mu</span>.',
+  'faq.q3': 'Pakai browser atau aplikasi desktop?',
+  'faq.a3':
+    'Coba dulu di browser, tanpa instal. Untuk proyek yang serius, pakai aplikasi Windows. Penyimpanan browser terbatas dan tulisanmu hilang kalau data browser dihapus atau kamu menulis di jendela privat, sedangkan aplikasi menyimpannya di PC tanpa batas browser dan bisa dipakai offline. Untuk memindahkan proyek di antara keduanya, pakai <b>Unduh .terra</b> di satu sisi dan <b>Impor file</b> di sisi lain.',
+  'faq.q4': 'Kenapa Windows memberi peringatan saat menjalankan installer?',
+  'faq.a4':
+    'Installer belum ditandatangani (code signing) karena sertifikatnya berbayar. Windows SmartScreen menampilkan “Windows protected your PC” untuk aplikasi yang belum ditandatangani: pilih <b>More info</b>, lalu <b>Run anyway</b> (tulisannya mengikuti bahasa Windows-mu). Kode Stanza terbuka untuk dibaca di <a href="https://github.com/nrvaa/terra-script" target="_blank" rel="noopener">GitHub</a>; unduh installer hanya dari situs ini atau dari GitHub releases.',
+  'faq.q5': 'Bisa dipakai di Mac, Linux, atau iPad?',
+  'faq.a5':
+    'Aplikasi desktop baru tersedia untuk Windows 10 dan 11. Versi browser jalan di browser modern apa pun, jadi bisa juga di Mac, Linux, dan tablet seperti iPad, dengan tampilan yang menyesuaikan layar. Di HP cukup untuk menyunting cepat, tapi layar yang lebih besar lebih nyaman untuk naskah panjang.',
+  'faq.q6': 'Apakah Stanza hanya untuk skenario?',
+  'faq.a6':
+    'Tidak. Ada editor lagu tersendiri: tulis lirik per bagian (bait, reff, bridge…), taruh chord di atas suku kata, transpose seluruh lagu, lihat jumlah suku kata dan rima, kelompokkan lagu jadi album atau EP lengkap dengan cover art, dan cantumkan beberapa penulis. Buka dari tab Lagu di halaman Proyek.',
+  'faq.q7': 'File apa saja yang bisa diimpor dan diekspor?',
+  'faq.a7':
+    'Skenario: ekspor ke PDF, Fountain, dan teks biasa; buka file .terra, Fountain, teks biasa, PDF skenario, dan JSON skenario. Ekspor ke Fountain untuk melanjutkan di Final Draft, Highland, dan lainnya. Lagu dan album: ekspor ke PDF, teks biasa, dan .terra.',
+  'faq.q8': 'Aman dipakai untuk karya sungguhan? Katanya masih beta.',
+  'faq.a8':
+    'Stanza masih beta: sudah dipakai sehari-hari, tapi masih bisa berubah antar rilis. Karyamu tersimpan di perangkatmu sendiri, jadi simpan cadangannya: <b>File → Unduh</b> menyimpan salinan .terra, dan Stanza mengingatkan kalau sudah lama tidak di-backup. Menemukan bug? <a href="https://github.com/nrvaa/terra-script/issues" target="_blank" rel="noopener">Laporkan di GitHub</a>.',
+  'faq.q9': 'Siapa yang membuat Stanza, dan bagaimana cara membantu?',
+  'faq.a9':
+    'Stanza dibuat oleh Terra Interactive dan dikembangkan secara terbuka di <a href="https://github.com/nrvaa/terra-script" target="_blank" rel="noopener">GitHub</a>. Kamu bisa membantu dengan melaporkan bug, mengusulkan fitur, menerjemahkan antarmuka (saat ini Inggris dan Indonesia), memberi tahu sesama penulis, atau berdonasi (opsional).',
   'ab.menu': 'Tentang Stanza',
   'ab.tagline': 'Menulis skenario dan lagu, gratis dan open source.',
   'ab.version': 'Versi',

@@ -61,6 +61,9 @@ const STRUCTURED_DATA = {
   ],
 };
 
+// FAQ: question/answer keys faq.q1…faq.q9 / faq.a1…faq.a9 in i18n.ts
+const FAQ = Array.from({ length: 9 }, (_, i) => ({ q: `faq.q${i + 1}` as Key, a: `faq.a${i + 1}` as Key }));
+
 const icon = (paths: string) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 // Intro: words that melt into each other (MorphText), then the logo.
@@ -345,6 +348,25 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
           </div>
         </div>
       </section>
+
+      <!-- FAQ: native <details>, so it works without JavaScript; scripts/faq.ts adds the smooth open/close and one-at-a-time -->
+      <section class="land-wrap land-faq" aria-labelledby="faq-title">
+        <p class="land-slug"><span class="land-scene" aria-hidden="true">3</span><span data-i18n="faq.slug">{T('faq.slug')}</span><span class="land-scene" aria-hidden="true">3</span></p>
+        <div class="faq">
+          <h2 id="faq-title" class="faq-title" data-i18n="faq.title">{T('faq.title')}</h2>
+          <div class="faq-list">
+            {FAQ.map((f) => (
+              <details class="faq-item">
+                <summary>
+                  <span class="faq-q" data-i18n={f.q}>{T(f.q)}</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-a"><div class="faq-a-inner" data-i18n-html={f.a} set:html={T(f.a)} /></div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="land-wrap land-footer">
@@ -366,6 +388,7 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
     <div id="toast" class="toast" role="status" hidden></div>
     <script>
       import '../scripts/landing';
+      import '../scripts/faq';
     </script>
   </body>
 </html>
