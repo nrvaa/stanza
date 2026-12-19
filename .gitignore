@@ -28,3 +28,8 @@ Desktop.ini
 # .vscode/*
 # !.vscode/extensions.json
 # !.vscode/launch.json
+# Raw photos / screenshots (e.g. the uncropped QRIS shows a full name + NMID).
+# Only cropped, ready-to-use assets belong in src/img.
+src/img/IMG_*
+src/img/*.HEIC
+src/img/*.heic
