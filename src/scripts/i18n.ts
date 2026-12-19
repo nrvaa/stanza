@@ -798,7 +798,9 @@ const en = {
   'proj.bkStale': 'Changed since backup',
   'proj.bkOk': 'Backed up {time}',
   // Landing page
-  'land.pageTitle': 'Stanza — Write, plan and shoot your screenplay',
+  'land.pageTitle': 'Stanza — Free screenwriting & songwriting app',
+  'seo.description':
+    'Stanza is a free, open-source screenwriting and songwriting app: industry-standard screenplay formatting, lyrics with chords, and PDF export. In your browser or on Windows, no sign-up.',
   'intro.sub': 'From first draft to final take',
   'intro.skip': 'Skip',
   'land.openApp': 'Open app',
@@ -1982,7 +1984,9 @@ const id: Record<Key, string> = {
   'proj.bkNever': 'Belum di-backup',
   'proj.bkStale': 'Berubah sejak backup',
   'proj.bkOk': 'Di-backup {time}',
-  'land.pageTitle': 'Stanza — Tulis, susun, dan syuting skenariomu',
+  'land.pageTitle': 'Stanza — Aplikasi gratis untuk menulis skenario & lagu',
+  'seo.description':
+    'Stanza adalah aplikasi gratis dan open source untuk menulis skenario dan lagu: format skenario standar industri, lirik dengan chord, dan ekspor PDF. Di browser atau Windows, tanpa daftar.',
   'intro.sub': 'Dari draft pertama sampai take terakhir',
   'intro.skip': 'Lewati',
   'land.openApp': 'Buka aplikasi',

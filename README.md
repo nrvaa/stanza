@@ -13,7 +13,7 @@
 [![Languages](https://img.shields.io/badge/UI-English%20%7C%20Indonesian-green)](#translations)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/varreladitya)
 
-[Download](#download) · [Features](#features) · [Development](#development) · [Contributing](#contributing) · [Support the project](#support-the-project)
+[Website](https://stanza-terra.vercel.app) · [Download](#download) · [Features](#features) · [Development](#development) · [Contributing](#contributing) · [Support the project](#support-the-project)
 
 </div>
 
@@ -68,11 +68,11 @@ It runs in the browser or as a Windows desktop app. There is no account and no s
 
 ## Download
 
-**Windows 10 and 11:** use the "Download for Windows" button on the website, or get the installer from [GitHub releases](https://github.com/nrvaa/terra-script/releases). It is about 4 MB.
+**Windows 10 and 11:** use the "Download for Windows" button on [the website](https://stanza-terra.vercel.app), or get the installer from [GitHub releases](https://github.com/nrvaa/terra-script/releases). It is about 4 MB.
 
 The installer is not code-signed yet, so Windows SmartScreen may show "Windows protected your PC". Choose **More info**, then **Run anyway**.
 
-**Browser:** open the website and start writing. Browser storage is limited and is lost if the browser's site data is cleared, so download a `.terra` copy now and then, or use the desktop app.
+**Browser:** open [stanza-terra.vercel.app](https://stanza-terra.vercel.app) and start writing. Browser storage is limited and is lost if the browser's site data is cleared, so download a `.terra` copy now and then, or use the desktop app.
 
 Projects in the browser and in the desktop app are stored separately. To move a project, use **Download .terra** in one and **Import file** in the other.
 

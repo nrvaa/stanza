@@ -27,6 +27,40 @@ try {
   /* no installer in this checkout */
 }
 
+// Structured data: lets search engines show Stanza as a free app, and tie the
+// generic name "Stanza" to Terra Interactive and the old name Terra Script.
+const SITE = Astro.site ? new URL('/', Astro.site).href : undefined;
+const STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Stanza',
+  alternateName: ['Stanza by Terra Interactive', 'Stanza screenwriting app', 'Terra Script'],
+  description: T('seo.description'),
+  url: SITE,
+  image: SITE ? new URL('/og.png', SITE).href : undefined,
+  applicationCategory: 'DesignApplication',
+  applicationSubCategory: 'Screenwriting and songwriting',
+  operatingSystem: 'Windows 10, Windows 11, Web browser',
+  softwareVersion: APP_VERSION,
+  downloadUrl: SITE ? new URL('/downloads/Stanza-Setup.exe', SITE).href : undefined,
+  license: 'https://opensource.org/licenses/MIT',
+  isAccessibleForFree: true,
+  inLanguage: ['en', 'id'],
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Organization', name: 'Terra Interactive' },
+  publisher: { '@type': 'Organization', name: 'Terra Interactive' },
+  sameAs: ['https://github.com/nrvaa/terra-script'],
+  featureList: [
+    'Industry-standard screenplay formatting',
+    'Index cards and storyboards',
+    'Production planning: schedule, call sheets, budget',
+    'Lyrics with chords, transpose, syllables and rhymes',
+    'Albums and EPs with cover art',
+    'PDF, Fountain and plain-text export',
+    'Works offline, no account',
+  ],
+};
+
 const icon = (paths: string) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 // Intro: words that melt into each other (MorphText), then the logo.
@@ -150,7 +184,7 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
 <html lang="en">
   <head>
     <HeadBoot title={T('land.pageTitle')} />
-    <meta name="description" content={T('land.lead')} />
+    <script type="application/ld+json" set:html={JSON.stringify(STRUCTURED_DATA)} />
   </head>
   <body class="app landing min-h-screen">
     <Loader label={T('ui.loading')} hidden />

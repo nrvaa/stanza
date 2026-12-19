@@ -9,19 +9,52 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
+import { en_ as T } from '../scripts/i18n';
 
 interface Props {
   title: string;
+  /** Shown in search results and link previews. */
+  description?: string;
+  /** App pages (editor, projects) are empty shells for a search engine: keep them out of results. */
+  noindex?: boolean;
 }
-const { title } = Astro.props;
+const { title, description = T('seo.description'), noindex = false } = Astro.props;
+// Astro.site comes from astro.config (the Vercel production URL). Without it
+// (local and desktop builds) the tags fall back to relative URLs.
+const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+const ogImage = abs('/og.png');
 ---
 
 <meta charset="utf-8" />
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="alternate icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/favicon.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content={Astro.generator} />
 <title>{title}</title>
+<meta name="description" content={description} />
+<meta name="application-name" content="Stanza" />
+<meta name="author" content="Terra Interactive" />
+<meta name="theme-color" content="#b22c2c" />
+{noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow" />}
+{canonical && <link rel="canonical" href={canonical} />}
+<!-- Link previews (WhatsApp, Discord, X, LinkedIn, Facebook…) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Stanza" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonical && <meta property="og:url" content={canonical} />}
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Stanza: screenwriting and songwriting, free and open source" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
 <script is:inline>
   // Desktop app (Tauri): the marketing page isn't needed, go straight to the projects.
   if ('__TAURI_INTERNALS__' in window && location.pathname === '/') location.replace('/projects');
