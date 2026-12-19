@@ -203,10 +203,15 @@ const menus: { id: string; key: Key; items: Item[] }[] = [
     </div>
 
     <div class="sg-body flex flex-1 min-h-0 relative">
+      <!-- Narrow screens: opens the side panel as a drawer -->
+      <button type="button" class="panel-reveal" id="sg-show-side" title={T('ui.showPanel')} aria-label={T('ui.showPanel')} aria-controls="sg-side" aria-expanded="false" data-i18n-title="ui.showPanel" data-i18n-aria="ui.showPanel" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m14 10 2 2-2 2"/></svg>
+      </button>
+      <div class="drawer-scrim" id="sg-scrim" aria-hidden="true"></div>
       <!-- Find & replace in the lyrics (Ctrl+F / Ctrl+H), the same bar as in the screenplay editor -->
       <FindBar />
       <!-- Song details, structure, chords used, stats -->
-      <aside class="sidebar sg-side" aria-label={T('song.details')} data-i18n-aria="song.details">
+      <aside id="sg-side" class="sidebar sg-side" aria-label={T('song.details')} data-i18n-aria="song.details">
         <div class="sg-side-scroll">
           <!-- Cover art (the single's, or the album's): drop or pick an image, then see it as a mockup -->
           <section class="sg-panel sg-cover-panel">

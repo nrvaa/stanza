@@ -2383,3 +2383,22 @@ function translate() {
     if (first) focusField({ ...first, field: 'lyric', caret: 0 });
   }
 })();
+
+/* Tablet portrait and phone: the side panel (cover, details, structure) is a drawer. */
+const sideMq = window.matchMedia('(max-width: 900px)');
+const sideBtn = $<HTMLButtonElement>('#sg-show-side');
+function setSideDrawer(open: boolean) {
+  document.body.classList.toggle('drawer-open', open && sideMq.matches);
+  sideBtn.setAttribute('aria-expanded', String(open && sideMq.matches));
+}
+function syncSideButton() {
+  sideBtn.hidden = !sideMq.matches;
+  if (!sideMq.matches) setSideDrawer(false);
+}
+sideBtn.addEventListener('click', () => setSideDrawer(true));
+$('#sg-scrim').addEventListener('click', () => setSideDrawer(false));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) setSideDrawer(false);
+});
+sideMq.addEventListener('change', syncSideButton);
+syncSideButton();

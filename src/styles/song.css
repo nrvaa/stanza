@@ -33,15 +33,27 @@
 /* Toolbar */
 .sg-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
   padding: 5px 10px;
-  overflow-x: auto;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   scrollbar-width: thin;
 }
 .sg-tool-group { display: flex; align-items: center; gap: 2px; }
+/* Up to iPad landscape: section buttons on the first row, actions on the second. */
+@media (max-width: 1280px) {
+  .sg-tool-group { flex: 1 1 100%; flex-wrap: wrap; }
+  .sg-tool-group + .sg-sep { display: none; }
+}
+/* Phones: one row that scrolls sideways, so the toolbar doesn't eat the screen. */
+@media (max-width: 640px) {
+  .sg-toolbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .sg-toolbar::-webkit-scrollbar { display: none; }
+  .sg-tool-group { flex: none; flex-wrap: nowrap; }
+  .sg-tool-group + .sg-sep { display: block; }
+}
 .sg-tool-cap { margin-right: 4px; font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .sg-tool {
   display: inline-flex;
@@ -216,14 +228,13 @@
 .dialog .sg-radio:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .sg-radio input { accent-color: var(--accent); }
 
-/* Narrow screens: the side panel goes under the sheet. */
+/* Narrow screens (tablet portrait, phone): the side panel is a drawer opened from
+   the floating button, like in the script editor (global.css, Responsive). */
 @media (max-width: 900px) {
-  .sg-body { flex-direction: column; overflow-y: auto; }
-  .sg-desk { flex: none; overflow: visible; padding: 16px 10px 40px; }
-  .sg-side { order: 2; width: auto; border-right: 0; border-top: 1px solid var(--border); }
-  .sg-side-scroll { overflow: visible; }
+  .sg-desk { padding: 16px 10px 90px; }
   .sg-paper { padding: 22px 16px 28px; }
   .sg-tool-cap { display: none; }
+  body.drawer-open .sg-side { border-right: 1px solid var(--border); }
 }
 @media (max-width: 560px) {
   .sg-chords, .sg-lyric, .sg-ro { font-size: 14px; }
