@@ -37,7 +37,7 @@
     "@tauri-apps/plugin-fs": "^2.7.1",
     "@tauri-apps/plugin-opener": "^2.7.3",
     "astro": "^7.4.12",
-    "pdfjs-dist": "4.10.38",
+    "pdfjs-dist": "6.5.438",
     "tailwindcss": "^4.3.5",
     "three": "^0.180.0"
   },
