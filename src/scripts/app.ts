@@ -42,6 +42,7 @@ import { buildPrintHtml } from './print';
 import { saveFile } from './save-file';
 import { PLACEHOLDER_TYPES, applyI18n, getLang, sampleScript, setLang, t, type Key, type Lang } from './i18n';
 import { openAbout } from './about';
+import { setDynamicStyle } from './dyn-style';
 import {
   ASPECT_RATIO,
   ELEMENTS,
@@ -1327,7 +1328,7 @@ function printScript() {
     sceneNumbers: settings.sceneNumbers,
     labels: sceneLabels(blocks, layoutX),
   });
-  $('#page-style').textContent = `@page { size: ${settings.paper === 'a4' ? 'A4' : 'letter'}; }`;
+  setDynamicStyle('page-size', `@page { size: ${settings.paper === 'a4' ? 'A4' : 'letter'}; }`);
   window.print();
 }
 

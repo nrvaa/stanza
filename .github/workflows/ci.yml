@@ -1,0 +1,87 @@
+# CI: on every push to main and every pull request, GitHub builds Stanza on a
+# clean machine and checks it. A red cross on the commit means something broke.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # also runnable by hand from the Actions tab
+
+# The workflow only reads the code. It can't push, release or change settings.
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the run still going for the old one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Website (types, build, audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Installs exactly the versions in package-lock.json.
+      - run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit -p .
+
+      - name: Build the website
+        run: npm run build
+
+      # Fails on known high or critical vulnerabilities in what Stanza ships.
+      # (Moderate ones in Astro's build tools are reported but don't fail the run.)
+      - name: Audit npm dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  desktop:
+    name: Desktop app (Rust check, audit)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # The Rust code embeds the built website (src-tauri/tauri.conf.json → ../dist).
+      - name: Build the website for the app
+        run: npm run build
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      # Compiles the app without making an installer: fast, and catches errors.
+      # --locked: fail if Cargo.lock doesn't match Cargo.toml.
+      - name: Check the Rust code
+        run: cargo check --manifest-path src-tauri/Cargo.toml --locked
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+
+      # Fails if a crate in Cargo.lock has a known security advisory (RustSec).
+      - name: Audit Rust crates
+        working-directory: src-tauri
+        run: cargo audit

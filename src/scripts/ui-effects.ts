@@ -7,6 +7,8 @@
  *  - full-screen loader (TamaniPhiri spinner with the Stanza mark)
  */
 
+import { setDynamicStyle } from './dyn-style';
+
 const STYLE_ID = 'theme-transition-styles';
 
 const isDark = () => document.documentElement.classList.contains('dark');
@@ -23,13 +25,7 @@ export function themeTransition(update: () => void, from?: Element | null) {
   const x = r ? r.left + r.width / 2 : window.innerWidth;
   const y = r ? r.top + r.height / 2 : 0;
   const radius = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)));
-  let style = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
-  if (!style) {
-    style = document.createElement('style');
-    style.id = STYLE_ID;
-    document.head.appendChild(style);
-  }
-  style.textContent = `
+  setDynamicStyle(STYLE_ID, `
     ::view-transition-group(root) {
       animation-duration: 1s;
       animation-timing-function: var(--expo-out);
@@ -46,7 +42,7 @@ export function themeTransition(update: () => void, from?: Element | null) {
     @keyframes reveal-theme {
       from { clip-path: circle(0px at ${x}px ${y}px); }
       to { clip-path: circle(${radius}px at ${x}px ${y}px); }
-    }`;
+    }`);
   start.call(document, update);
 }
 

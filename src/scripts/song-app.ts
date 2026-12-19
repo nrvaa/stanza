@@ -6,6 +6,7 @@
  */
 import { applyI18n, getLang, setLang, t, type Key, type Lang } from './i18n';
 import { openAbout } from './about';
+import { setDynamicStyle } from './dyn-style';
 import { saveFile } from './save-file';
 import {
   addSongsToAlbum,
@@ -1287,7 +1288,7 @@ function printSong() {
   $('#print-root').innerHTML = album
     ? albumPage + album.tracks.map((s, i) => songPrintHtml(s, `${i + 1}. ${s.title.trim() || t('song.untitled')}`)).join('')
     : songPrintHtml(doc, doc.title.trim() || t('song.untitled'), true);
-  $('#page-style').textContent = `@page { size: ${paper === 'a4' ? 'A4' : 'letter'}; margin: 0.75in; }`;
+  setDynamicStyle('page-size', `@page { size: ${paper === 'a4' ? 'A4' : 'letter'}; margin: 0.75in; }`);
   window.print();
 }
 

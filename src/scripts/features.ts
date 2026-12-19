@@ -3,6 +3,7 @@
  * app.ts owns the document state and hands it in through `ctx`.
  */
 import type { ScreenplayEditor } from './editor';
+import { setDynamicStyle } from './dyn-style';
 import { t, type Key, type Lang } from './i18n';
 import { blockPages, pageAnchors, type LaidPage, type LayoutOptions } from './pdf';
 import {
@@ -216,9 +217,6 @@ export function initFeatures(ctx: AppCtx) {
   revLayer.id = 'rev-layer';
   revLayer.setAttribute('aria-hidden', 'true');
   ctx.paper.appendChild(revLayer);
-  const customCss = document.createElement('style');
-  customCss.id = 'custom-format';
-  document.head.appendChild(customCss);
 
   /** Scene numbers, auto CONT'D, revision marks, tags, custom formats on screen. */
   function refreshScreen() {
@@ -280,7 +278,7 @@ export function initFeatures(ctx: AppCtx) {
       if (st.before !== d.before) decl.push(`margin-top:calc(var(--line) * ${st.before})`);
       if (decl.length) rules.push(`${sel}{${decl.join(';')}}`);
     }
-    customCss.textContent = rules.join('\n');
+    setDynamicStyle('custom-format', rules.join('\n'));
   }
 
   /* ------------------------------------------------------------------ */

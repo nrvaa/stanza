@@ -55,23 +55,8 @@ const ogImage = abs('/og.png');
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
-<script is:inline>
-  // Desktop app (Tauri): the marketing page isn't needed, go straight to the projects.
-  if ('__TAURI_INTERNALS__' in window && location.pathname === '/') location.replace('/projects');
-  // Apply theme, paper colour and language before paint to avoid a flash.
-  try {
-    const s = JSON.parse(localStorage.getItem('tewrite:settings') || '{}');
-    const t = s.theme || 'system';
-    if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches))
-      document.documentElement.classList.add('dark');
-    if (s.paperColor === 'light' || s.paperColor === 'dark') document.documentElement.dataset.paper = s.paperColor;
-    if (s.lang && s.lang !== 'en') {
-      document.documentElement.lang = s.lang;
-      document.documentElement.classList.add('i18n-pending');
-      setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
-    }
-  } catch {}
-</script>
+<!-- Theme, paper colour and language before the first paint (a file, so the CSP allows it) -->
+<script is:inline src="/boot.js"></script>
 <script>
   // Styled tooltips for every title attribute (scripts/tooltips.ts).
   import { initTooltips } from '../scripts/tooltips';

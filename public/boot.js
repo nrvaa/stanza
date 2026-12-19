@@ -1,0 +1,22 @@
+// Runs in <head> before the first paint (loaded by components/HeadBoot.astro).
+// A file of its own rather than an inline script, so the Content Security Policy
+// ('self') allows it without a hash that would change with every edit.
+(function () {
+  // Desktop app (Tauri): the marketing page isn't needed, go straight to the projects.
+  if ('__TAURI_INTERNALS__' in window && location.pathname === '/') location.replace('/projects');
+  // Apply theme, paper colour and language before paint to avoid a flash.
+  try {
+    var s = JSON.parse(localStorage.getItem('tewrite:settings') || '{}');
+    var t = s.theme || 'system';
+    if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches))
+      document.documentElement.classList.add('dark');
+    if (s.paperColor === 'light' || s.paperColor === 'dark') document.documentElement.dataset.paper = s.paperColor;
+    if (s.lang && s.lang !== 'en') {
+      document.documentElement.lang = s.lang;
+      document.documentElement.classList.add('i18n-pending');
+      setTimeout(function () {
+        document.documentElement.classList.remove('i18n-pending');
+      }, 1500);
+    }
+  } catch (e) {}
+})();
